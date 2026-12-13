@@ -6,6 +6,8 @@ program. The project recompiles the game to C++ and runs it on its own runtime
 (`ps2xRuntime`, `ps2xIOP`). This repository **does not contain the game**: no disc,
 no executable and no code generated from it. You need your own copy of the disc.
 
+> **Work in progress:** this port is not complete and things are still missing or untested across the full campaign. Expect rough edges.
+>
 > Note: this was made with AI, so no promises, I just like this game and wanted to play it again in a different way :)
 
 ## Legal notice
