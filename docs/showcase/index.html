@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOCOM CA: before and after</title>
+<style>
+  body { margin: 0; background: #111; color: #ddd; font: 16px system-ui, sans-serif; text-align: center; }
+  .stage { position: relative; max-width: 1280px; aspect-ratio: 16 / 9; margin: 0 auto; overflow: hidden; }
+  .stage > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  /* The left picture is cut on a slant at --x. */
+  .left { clip-path: polygon(0 0, calc(var(--x) + 8%) 0, calc(var(--x) - 8%) 100%, 0 100%); }
+  .line { background: #fff; clip-path: polygon(calc(var(--x) + 8% - 2px) 0, calc(var(--x) + 8% + 2px) 0,
+          calc(var(--x) - 8% + 2px) 100%, calc(var(--x) - 8% - 2px) 100%); pointer-events: none; }
+  input[type=range] { opacity: 0; cursor: ew-resize; margin: 0; }
+  p { padding: 0 12px; }
+</style>
+<p>Left <select id="pickLeft"></select> Right <select id="pickRight"></select></p>
+<div class="stage" id="stage" style="--x: 50%">
+  <div id="rightSlot"></div>
+  <div id="leftSlot" class="left"></div>
+  <div class="line"></div>
+  <input id="slider" type="range" min="-10" max="110" value="50" aria-label="Move the line">
+</div>
+<p>Drag the line. Same scene, captured three times.</p>
+<script>
+// Files are looked up in media/; use .mp4 names to compare videos.
+const captures = [
+  ["PS2 resolution (emulator)", "media/ps2-native.png"],
+  ["Emulator at Full HD", "media/emulator-fullhd.png"],
+  ["This port", "media/port.png"],
+];
+const byId = (id) => document.getElementById(id);
+function show(slot, path) {
+  const media = document.createElement(path.endsWith(".mp4") ? "video" : "img");
+  Object.assign(media, { src: path, alt: path, muted: true, loop: true, autoplay: true, playsInline: true });
+  media.style.cssText = "width:100%;height:100%;object-fit:contain";
+  media.onerror = () => { byId(slot).textContent = "missing file: " + path; };
+  byId(slot).replaceChildren(media);
+}
+for (const [picker, slot, start] of [["pickLeft", "leftSlot", 0], ["pickRight", "rightSlot", 2]]) {
+  captures.forEach(([name, path]) => byId(picker).add(new Option(name, path)));
+  byId(picker).selectedIndex = start;
+  byId(picker).onchange = () => show(slot, byId(picker).value);
+  show(slot, byId(picker).value);
+}
+byId("slider").oninput = (event) => byId("stage").style.setProperty("--x", event.target.value + "%");
+</script>
+</html>

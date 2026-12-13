@@ -1,0 +1,42 @@
+/bin/
+/intermediate/
+.vs/
+out
+.vscode
+build
+
+*.exe
+*.ilk
+*.exp
+*.log
+*.tlog
+*.ipch
+
+# Now we can place the dump code here and test while expand the Runtime
+ps2xRuntime/include/ps2_recompiled_functions.h
+ps2xRuntime/include/ps2_recompiled_stubs.h
+ps2xRuntime/src/runner/ps2_recompiled_functions.cpp
+ps2xRuntime/src/runner/register_functions.cpp
+ps2xRuntime/output
+ps2xRuntime/src/runner
+android/app/.cxx/
+android/local.properties
+android/.gradle/ 
+.idea/
+
+*.ps2state
+
+# runtime artefacts written in the working directory
+imgui.ini
+ps2_log.txt
+
+# textures dumped from the game or upscaled from them: never commit
+tex_dump*/
+tex_hd*/
+tex_ai*/
+
+__pycache__/
+# Memory card images hold game save data.
+*.ps2
+
+docs/showcase/comparacao/
