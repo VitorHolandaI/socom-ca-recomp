@@ -157,11 +157,15 @@ in `~/.local/share/socom-ca/`. Never share or commit it.
   working microphone. The game listens while the Circle button is held (`C` by
   default; with PC controls, `Tab`, `Backspace` or the middle mouse button). An
   on-screen indicator shows while you talk.
-- **Performance:** in a 90 s firefight on a Ryzen 5 5500X3D with the target
-  raised to 60 FPS: **43.1 FPS** plain CPU, **50.5 FPS** plain + GPU vertices,
-  and **59.8 FPS** with PGO + GPU vertices (99% of time at 55+ FPS). Other
-  machines will differ; measurement tools are in `tools/medicao/`. Every
-  optimization and what it gave is listed in [PERFORMANCE.md](PERFORMANCE.md).
+- **Performance:** in an automated 90 s firefight benchmark on a Ryzen 5 5500X3D
+  with the target raised to 60 FPS: **43.1 FPS** plain CPU, **50.5 FPS** plain +
+  GPU vertices, and **59.8 FPS** with PGO + GPU vertices (99% of time at 55+
+  FPS). Note: these numbers come from that automated test; in real gameplay
+  moving across maps and full missions the frame rate still varies a lot and
+  needs more testing, so 60 FPS is still experimental / in progress (30 FPS is
+  the stable default). Other machines will differ; measurement tools are in
+  `tools/medicao/`. Every optimization and what it gave is listed in
+  [PERFORMANCE.md](PERFORMANCE.md).
 
 ## Saving the game
 `play_socom.sh` inserts an emulated 8 MB memory card in slot 1, stored in
