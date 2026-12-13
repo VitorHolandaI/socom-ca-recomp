@@ -6,6 +6,8 @@ program. The project recompiles the game to C++ and runs it on its own runtime
 (`ps2xRuntime`, `ps2xIOP`). This repository **does not contain the game**: no disc,
 no executable and no code generated from it. You need your own copy of the disc.
 
+> Note: this was made with AI, so no promises :)
+
 ## Legal notice
 - We do not distribute any ISO, BIOS, executable, game engine image (S3CORE),
   savestate or generated game C++. All of that is produced on your machine from
